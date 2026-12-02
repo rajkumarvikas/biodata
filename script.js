@@ -111,14 +111,37 @@
     rev.forEach(function(r){r.classList.add('reveal');ro.observe(r)});
   }
 
-  /* nav highlight */
+  /* pages (hash routing: #home, #details, #education, #experience, #family, #gallery) */
+  var NAMES={home:'Home',details:'Details',education:'Education',experience:'Experience',family:'Family',gallery:'Gallery'};
+  var BASE='Vikas Kumar \u2013 Marriage Biodata';
   var links=document.querySelectorAll('.links a');
-  if('IntersectionObserver' in window){
-    var no=new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}
-    })},{rootMargin:'-40% 0px -55% 0px'});
-    document.querySelectorAll('section[id]').forEach(function(s){no.observe(s)});
+  var pageEls=document.querySelectorAll('[data-page]');
+  var pgPrev=$('pgPrev'),pgNext=$('pgNext'),curPage='home';
+  function order(){
+    var o=[];
+    [].forEach.call(links,function(a){if(a.style.display!=='none')o.push(a.getAttribute('href').slice(1))});
+    return o.length?o:Object.keys(NAMES);
   }
+  function pager(){
+    var o=order(),i=o.indexOf(curPage),p=o[i-1],n=o[i+1];
+    if(pgPrev){pgPrev.style.visibility=p?'visible':'hidden';pgPrev.dataset.to=p||'';pgPrev.textContent=p?'\u2190 '+NAMES[p]:''}
+    if(pgNext){pgNext.style.visibility=n?'visible':'hidden';pgNext.dataset.to=n||'';pgNext.textContent=n?NAMES[n]+' \u2192':''}
+  }
+  function go(h){
+    var p=(h||'').replace(/^#/,'').replace('-section','');
+    if(!NAMES[p])p='home';
+    curPage=p;
+    pageEls.forEach(function(el){el.classList.toggle('pg-off',el.getAttribute('data-page')!==p)});
+    links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+p)});
+    document.title=(p==='home'?'':NAMES[p]+' \u2013 ')+BASE;
+    pager();
+    window.scrollTo(0,0);
+  }
+  [pgPrev,pgNext].forEach(function(b){if(b)b.onclick=function(){if(b.dataset.to)location.hash='#'+b.dataset.to}});
+  addEventListener('hashchange',function(){go(location.hash)});
+  var lk=document.querySelector('.links');
+  if(lk&&window.MutationObserver)new MutationObserver(pager).observe(lk,{attributes:true,subtree:true,attributeFilter:['style']});
+  go(location.hash);
 
   /* photo tilt */
   var main=$('main');

@@ -13,13 +13,14 @@
 
 <nav id="nav" aria-label="Sections">
   <div class="nav-in">
-    <a href="#top" class="brand">Vikas Kumar</a>
+    <a href="#home" class="brand">Vikas Kumar</a>
     <div class="links">
+      <a href="#home">Home</a>
       <a href="#details">Details</a>
+      <a href="#education">Education</a>
       <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
       <a href="#family">Family</a>
-      <a href="#gallery-section">Gallery</a>
+      <a href="#gallery">Gallery</a>
     </div>
     <div class="tools">
       <button id="visitorBtn" class="icon" aria-label="Visit as" title="Visit as">Visit as</button>
@@ -30,14 +31,14 @@
 </nav>
 
 <div class="wrap" id="top">
-  <header>
+  <header data-page="home">
     <small>A JOURNEY TOWARDS TOGETHERNESS</small>
     <div class="orn" aria-hidden="true">&#10086;</div>
     <h1>VIKAS KUMAR</h1>
     <p>Marriage Biodata</p>
   </header>
 
-  <div class="hero">
+  <div class="hero" data-page="home">
     <div class="photo-wrap"><img id="main" src="./images/main.jpg" alt="Vikas Kumar"></div>
     <div>
       <h2>Vikas Kumar</h2>
@@ -49,14 +50,22 @@
     </div>
   </div>
 
-  <div class="stats">
+  <div class="stats" data-page="home">
     <div><b data-count="age">0</b><span>years old</span></div>
     <div><b data-count="exp">0</b><span>years of experience</span></div>
     <div><b data-count="4">0</b><span>core tech skills</span></div>
     <div><b>5'3"</b><span>height</span></div>
   </div>
 
-  <section id="details">
+  <div class="tiles" data-page="home">
+    <a class="tile" href="#details"><b>Details</b><span>Personal information</span></a>
+    <a class="tile" href="#education"><b>Education</b><span>Marks dashboard</span></a>
+    <a class="tile" href="#experience"><b>Experience</b><span>Work and skills</span></a>
+    <a class="tile" href="#family"><b>Family</b><span>Family background</span></a>
+    <a class="tile" href="#gallery"><b>Gallery</b><span>Photographs</span></a>
+  </div>
+
+  <section id="details" data-page="details">
     <h3>Personal details</h3>
     <dl>
       <dt>Date of birth</dt><dd>10 March 2000</dd>
@@ -70,7 +79,18 @@
     </dl>
   </section>
 
-  <section id="experience">
+  <section id="education" data-page="education">
+    <h3>Education dashboard</h3>
+    <p class="hint" style="margin-top:0">Percentages are calculated from the marks printed on the mark sheets.</p>
+    <div class="kpis" id="eduKpis"></div>
+    <div class="tabs" id="eduTabs" role="tablist" aria-label="Qualification"></div>
+    <div id="eduDetail" role="tabpanel" aria-live="polite"></div>
+    <h4 class="sub">BCA semester-wise performance</h4>
+    <div class="cols" id="semCols"></div>
+    <div class="xl" id="semLbl"></div>
+  </section>
+
+  <section id="experience" data-page="experience">
     <div class="sec-head"><h3>Work experience</h3><button id="toggleAll" class="ghost">Expand all</button></div>
     <div class="timeline">
 
@@ -115,7 +135,7 @@
     </div>
   </section>
 
-  <section id="skills">
+  <section id="skills" data-page="experience">
     <h3>Technical skills</h3>
     <ul class="skills">
       <li><button data-info="Writing Python scripts that take over repetitive work, so tasks run faster and with fewer mistakes.">Python Automation</button></li>
@@ -126,7 +146,7 @@
     <p id="skillInfo" class="hint" aria-live="polite">Tap a skill to see what it means.</p>
   </section>
 
-  <section id="family">
+  <section id="family" data-page="family">
     <h3>Family background</h3>
     <dl>
       <dt>Father</dt><dd>Vishnudev Ram (not working)</dd>
@@ -136,10 +156,15 @@
     </dl>
   </section>
 
-  <section id="gallery-section" hidden>
+  <section id="gallery-section" data-page="gallery" hidden>
     <h3>Photo gallery</h3>
     <div id="grid"></div>
   </section>
+
+  <div class="pager">
+    <button class="ghost" id="pgPrev" type="button"></button>
+    <button class="ghost" id="pgNext" type="button"></button>
+  </div>
 
   <footer>
     With best wishes for a beautiful future.<br>
@@ -212,6 +237,7 @@
 </div>
 
 <script src="script.js"></script>
+<script src="dashboard.js"></script>
 <script src="visitor.js"></script>
 </body>
 </html>
