@@ -13,7 +13,7 @@
     var b=e.target.closest('[data-who]');
     if(!b)return;
     if(b.dataset.who==='girl'){show('vStep2');placeNo(true);yes.focus()}
-    else show('vStep4');
+    else close();
   });
   $('vEnter').onclick=close;
   $('vView').onclick=close;
@@ -63,7 +63,7 @@
     els.forEach(function(el){
       if(el.textContent.trim()!=='0')return;
       var k=el.getAttribute('data-count'),v;
-      if(k==='age'){var d=new Date(2000,4,10);v=now.getFullYear()-d.getFullYear();if(now<new Date(now.getFullYear(),4,10))v--}
+      if(k==='age'){var d=new Date(2000,2,10);v=now.getFullYear()-d.getFullYear();if(now<new Date(now.getFullYear(),2,10))v--}
       else if(k==='exp'){var m=months(new Date(2023,8,1),new Date(2026,5,1))+months(new Date(2026,7,1),now);v=Math.floor(m/12)+'+'}
       else v=k;
       el.textContent=v;
@@ -72,43 +72,23 @@
   setTimeout(fill,1500);
 })();
 
-/* ---------- Contact: Instagram only ---------- */
+/* ---------- Contacts are icon links in index.html; keep the old extra buttons hidden ---------- */
 (function(){
-  var igUrl='https://www.instagram.com/vikasenglishvlog/';
-  var box=document.getElementById('contacts');
-  var fab=document.getElementById('fab'),cm=document.getElementById('copyMail');
-  if(fab)fab.hidden=true;
-  if(cm)cm.hidden=true;
-  if(!box)return;
-  function apply(){
-    var ig=null,dirty=false;
-    box.querySelectorAll('a').forEach(function(a){
-      var h=a.getAttribute('href')||'';
-      if(/instagram\.com/i.test(h)&&!ig&&a.href===igUrl){ig=a}
-      else{a.remove();dirty=true}
-    });
-    if(!ig){
-      var a=document.createElement('a');a.className='btn c-ig';a.href=igUrl;a.target='_blank';a.rel='noopener';a.textContent='Instagram';
-      box.appendChild(a);
-    }
-  }
-  apply();
-  new MutationObserver(apply).observe(box,{childList:true});
-  setTimeout(function(){if(fab)fab.hidden=true;if(cm)cm.hidden=true},1200);
+  ['fab','copyMail'].forEach(function(id){var e=document.getElementById(id);if(e)e.hidden=true});
 })();
 
 /* ---------- Photo gallery: reads every image in images/gallery/ ---------- */
 (function(){
   var DIR='images/gallery/',EXT=/\.(jpe?g|png|webp|gif|avif)$/i;
   var $=function(i){return document.getElementById(i)};
-  var sec=$('gallery-section'),link=document.querySelector('.links a[href="#gallery-section"]');
+  var sec=$('gallery-section'),link=document.querySelector('.links a[href="#gallery"]'),tile=document.querySelector('.tile[href="#gallery"]');
   if(!sec)return;
   function fresh(id){var o=$(id);if(!o)return null;var c=o.cloneNode(true);o.parentNode.replaceChild(c,o);return c}
   var lb=fresh('lb'),grid=fresh('grid');
   if(!lb||!grid)return;
   grid.innerHTML='';
   var lbi=$('lbi'),list=[],cur=0,editMode=/[?&]edit\b/.test(location.search);
-  if(link)link.style.display='none';
+  if(link)link.style.display='none';if(tile)tile.style.display='none';
 
   function natural(a,b){return a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'})}
   function enc(p){var i=p.lastIndexOf('/')+1;return p.slice(0,i)+encodeURIComponent(p.slice(i))}
@@ -124,7 +104,7 @@
       im.addEventListener('keydown',function(e){if(e.key==='Enter')openLb(i)});
       grid.appendChild(im);
     });
-    if(list.length||editMode){sec.hidden=false;if(link)link.style.display=''}
+    if(list.length||editMode){sec.hidden=false;if(link)link.style.display='';if(tile)tile.style.display=''}
   }
   function openLb(i){cur=(i+list.length)%list.length;lbi.src=grid.children[cur].src;lb.classList.add('open')}
   function closeLb(){lb.classList.remove('open')}

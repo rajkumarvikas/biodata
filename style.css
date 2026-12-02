@@ -187,3 +187,59 @@ body.gate-open{overflow:hidden}
 .xl div{flex:1;text-align:center;font-size:.78rem;color:var(--muted);padding-top:4px}
 @media(max-width:700px){.brow{grid-template-columns:1fr auto}.brow .track{grid-column:1/-1;grid-row:2}}
 @media print{.pg-off{display:block!important}.pager,.tabs{display:none!important}}
+
+/* ---------- Parents ---------- */
+.parents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:520px;margin:10px auto 18px}
+.parent{margin:0;text-align:center}
+.pimg{width:100%;max-width:200px;aspect-ratio:3/4;margin:0 auto;border:4px solid var(--gold);border-radius:100px 100px 14px 14px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(160deg,var(--maroon),var(--navy));display:grid;place-items:center;color:#e6c27a;font:700 3.2rem "Cormorant Garamond",Georgia,serif}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.parent figcaption b{display:block;margin-top:10px;font:700 1.15rem "Cormorant Garamond",Georgia,serif}
+.parent figcaption span{color:var(--muted);font-size:.88rem}
+
+.parent figcaption span{display:block}
+.parent .dob{margin-top:2px;font-size:.82rem;color:var(--gold)}
+
+/* ---------- Leaf photo animation ---------- */
+.photo-wrap{position:relative;animation:leafFloat 6s ease-in-out infinite}
+.photo-wrap::before{content:"";position:absolute;inset:-10px 10px 10px -10px;border:2px solid var(--gold);border-radius:120px 0 120px 0;opacity:.45;animation:leafRing 7s ease-in-out infinite;pointer-events:none}
+#main{position:relative;animation:leafMorph 7s ease-in-out infinite,leafGlow 3.5s ease-in-out infinite}
+@keyframes leafMorph{0%,100%{border-radius:120px 0 120px 0}50%{border-radius:0 120px 0 120px}}
+@keyframes leafRing{0%,100%{border-radius:120px 0 120px 0;transform:rotate(-2deg)}50%{border-radius:0 120px 0 120px;transform:rotate(2deg)}}
+@keyframes leafFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes leafGlow{0%,100%{box-shadow:0 12px 30px rgba(0,0,0,.18),0 0 0 0 rgba(217,173,92,.0)}50%{box-shadow:0 14px 34px rgba(0,0,0,.22),0 0 26px 4px rgba(217,173,92,.45)}}
+
+/* ---------- Bold Next / Previous buttons ---------- */
+.pager{gap:12px;margin-top:22px}
+.pager button{flex:1;min-height:52px;padding:12px 18px;border-radius:999px;font:700 1.05rem "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.pager #pgPrev{background:var(--card);color:var(--ink);border:2px solid var(--gold)}
+.pager #pgNext{border:1px solid #e6c27a;color:#fff7e0;background:linear-gradient(135deg,#5a1223,#8e2a3a 50%,#5a1223);box-shadow:inset 0 0 0 3px #5a1223,inset 0 0 0 4px rgba(230,194,122,.65),0 8px 20px rgba(90,18,35,.4);animation:nextPulse 2.2s ease-in-out infinite}
+.pager button:hover{transform:translateY(-2px)}
+.pager #pgNext:hover{box-shadow:inset 0 0 0 3px #5a1223,inset 0 0 0 4px #e6c27a,0 12px 26px rgba(90,18,35,.55)}
+@keyframes nextPulse{0%,100%{box-shadow:inset 0 0 0 3px #5a1223,inset 0 0 0 4px rgba(230,194,122,.65),0 8px 20px rgba(90,18,35,.4),0 0 0 0 rgba(217,173,92,.5)}50%{box-shadow:inset 0 0 0 3px #5a1223,inset 0 0 0 4px rgba(230,194,122,.65),0 8px 20px rgba(90,18,35,.4),0 0 0 10px rgba(217,173,92,0)}}
+@media print{.photo-wrap,#main,.photo-wrap::before{animation:none!important}.photo-wrap::before{display:none}}
+
+/* square parent photos */
+.pimg{aspect-ratio:1/1;max-width:210px;border-radius:14px}
+
+/* ---------- Social icons ---------- */
+.socials{display:flex;justify-content:center;gap:12px;margin:10px 0 4px}
+.soc{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .15s,box-shadow .2s}
+.soc:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.soc.ig{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}
+.soc.li{background:#0a66c2}
+.soc.gh{background:#24292f;border:1px solid var(--line)}
+
+/* ---------- Natural rose ---------- */
+.rose-sway2{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+.fp{opacity:0;animation:petalFall 7s ease-in infinite}
+.fp2{animation-delay:2.3s}.fp3{animation-delay:4.6s}
+@keyframes petalFall{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:.9}100%{opacity:0;transform:translate(14px,210px) rotate(160deg)}}
+@media(prefers-reduced-motion:reduce){.rose-sway2,.fp{animation:none!important}.fp{display:none}}
+@media print{.fp{display:none}}
+
+/* ---------- Compact header ---------- */
+header{padding:16px 16px 14px}
+header small{font-size:.72rem;letter-spacing:.12em}
+header .orn{margin:4px auto 0}
+header h1{font-size:clamp(1.7rem,5.5vw,2.4rem);margin:.05em 0}
+header p{font-size:.85rem;letter-spacing:.16em}

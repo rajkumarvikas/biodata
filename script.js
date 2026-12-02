@@ -153,3 +153,26 @@
     main.addEventListener('mouseleave',function(){main.style.transform=''});
   }
 })();
+
+
+/* Parents' photos: looks in images/ (and next to index.html) for father / mother,
+   also Father, Dad, Mom ... in .jpg .jpeg .png .webp (any capitals). Shows a letter if none found. */
+(function(){
+  var NAMES={father:['father','Father','dad','Dad'],mother:['mother','Mother','mom','Mom']};
+  var EXTS=['jpg','jpeg','png','webp','JPG','JPEG','PNG'];
+  document.querySelectorAll('.pimg[data-photo]').forEach(function(box){
+    var base=box.getAttribute('data-photo'),dir=base.slice(0,base.lastIndexOf('/')+1),key=base.slice(base.lastIndexOf('/')+1);
+    var names=NAMES[key]||[key],dirs=[dir,''],done=false,pending=0;
+    box.textContent=box.getAttribute('data-initial')||'';
+    dirs.forEach(function(d){names.forEach(function(n){EXTS.forEach(function(e){
+      pending++;
+      var im=new Image();
+      im.onload=function(){
+        if(done)return;done=true;
+        box.textContent='';im.alt=box.nextElementSibling?box.nextElementSibling.textContent:'';box.appendChild(im);
+      };
+      im.onerror=function(){pending--;if(!pending&&!done&&window.console)console.warn('No photo found for '+key+'. Put it in the images folder as '+key+'.jpg')};
+      im.src=d+n+'.'+e;
+    })})});
+  });
+})();
