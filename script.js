@@ -1,6 +1,6 @@
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce=false; /* animations play on every device, including phones with 'reduce motion' on */
 
   /* toast */
   var tt;

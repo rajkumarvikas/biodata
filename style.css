@@ -3,7 +3,7 @@
 :root[data-theme="dark"]{--bg:#140b0f;--card:#1f1219;--ink:#f3e6cc;--muted:#b9a794;--gold:#d9ad5c;--gold-deep:#a8802f;--line:#3a2530;--navy:#2a0a14;--on-navy:#f3e6cc;--glass:rgba(20,11,15,.86);--maroon:#7a1d34;--shadow:0 10px 30px rgba(0,0,0,.45)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
 body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,rgba(166,124,42,.14),transparent 60%),radial-gradient(900px 500px at 100% 100%,rgba(90,18,35,.08),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:400 16px/1.6 Mulish,system-ui,sans-serif}
 .wrap{max-width:920px;margin:0 auto;padding:16px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -130,7 +130,7 @@ body.gate-open{overflow:hidden}
 .v-tease{min-height:1.5em;font-size:.9rem;margin:8px 0 0;color:var(--gold)}
 .v-done .btn{display:inline-block;background:#2f7d4f;margin-top:6px}
 .v-skip{margin-top:12px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.9rem}
-@media(prefers-reduced-motion:reduce){.btn-no,.btn-yes{transition:none!important}}
+
 @media print{#visitor,#visitorBtn{display:none!important}}
 
 /* ---------- Thank-you rose + view button ---------- */
@@ -140,7 +140,7 @@ body.gate-open{overflow:hidden}
 .v-view{display:inline-flex;align-items:center;gap:12px;margin-top:6px;padding:13px 30px;border-radius:999px;border:1px solid #e6c27a;background:linear-gradient(135deg,#5a1223,#8e2a3a 50%,#5a1223);color:#f8ecd0;font:700 1.05rem "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;cursor:pointer;box-shadow:inset 0 0 0 3px #5a1223,inset 0 0 0 4px rgba(230,194,122,.6),0 8px 20px rgba(90,18,35,.4);transition:transform .2s,box-shadow .2s}
 .v-view:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 3px #5a1223,inset 0 0 0 4px #e6c27a,0 12px 26px rgba(90,18,35,.5)}
 .v-orn{color:#e6c27a;font-size:1.1rem}
-@media(prefers-reduced-motion:reduce){.rose-sway{animation:none}}
+
 
 [hidden]{display:none!important}
 .v-done .btn{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}
@@ -234,7 +234,7 @@ body.gate-open{overflow:hidden}
 .fp{opacity:0;animation:petalFall 7s ease-in infinite}
 .fp2{animation-delay:2.3s}.fp3{animation-delay:4.6s}
 @keyframes petalFall{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:.9}100%{opacity:0;transform:translate(14px,210px) rotate(160deg)}}
-@media(prefers-reduced-motion:reduce){.rose-sway2,.fp{animation:none!important}.fp{display:none}}
+
 @media print{.fp{display:none}}
 
 /* ---------- Compact header ---------- */
