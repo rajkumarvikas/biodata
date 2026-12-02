@@ -35,7 +35,7 @@
   /* typed line */
   var typed=$('typed');
   if(typed){
-    var words=['Data Engineer','Python automation','Coding, movies and cricket'],w=0,c=0,del=false;
+    var words=['Data Engineer','Python automation','Coding, Networking'],w=0,c=0,del=false;
     if(reduce){typed.textContent=words[0]}
     else(function tick(){
       var s=words[w];
